@@ -9,7 +9,7 @@
   },
   "web_lockfile": {
     "path": "package-lock.json",
-    "sha256": "e04280653678ae61b56f55aa0035b435011bfd9e37688591b683a8c664353948",
+    "sha256": "abf2963fcc0fca8cd1f0939640c834196feb44a0bc3f29894b9f101f8ec70772",
     "dependencies": {
       "react": "19.3.1",
       "react-dom": "19.3.1",
