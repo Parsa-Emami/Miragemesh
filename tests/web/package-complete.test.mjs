@@ -76,8 +76,8 @@ async function stopArtifact(child) {
 before(async () => {
   await ensureBuild();
   work = await mkdtemp(join(tmpdir(), 'miragemesh-artifact-'));
-  first = await packageInto(join(work, 'miragemesh-0.0.1-linux-amd64'));
-  second = await packageInto(join(work, 'second', 'miragemesh-0.0.1-linux-amd64'));
+  first = await packageInto(join(work, 'miragemesh-1.0.0-linux-amd64'));
+  second = await packageInto(join(work, 'second', 'miragemesh-1.0.0-linux-amd64'));
 });
 
 after(async () => { if (work) await rm(work, { recursive: true, force: true }); });
@@ -130,14 +130,14 @@ test('two builds from one source and toolchain are byte-identical', async () => 
 test('C39 refuses a packaged source archive with different bytes even under unchanged provenance', async () => {
   const inventory = await verifySourceArchive(repository, first);
   assert.ok(Object.keys(inventory).length > 400);
-  const changed = join(work, 'c39-changed', 'miragemesh-0.0.1-linux-amd64');
+  const changed = join(work, 'c39-changed', 'miragemesh-1.0.0-linux-amd64');
   await cp(first, changed, { recursive: true });
   const temporary = join(work, 'c39-source');
   await import('node:fs/promises').then(({ mkdir }) => mkdir(temporary));
-  const archive = join(changed, 'source/miragemesh-0.0.1-source.tar.gz');
+  const archive = join(changed, 'source/miragemesh-1.0.0-source.tar.gz');
   execFileSync('tar', ['-xzf', archive, '-C', temporary]);
-  await writeFile(join(temporary, 'miragemesh-0.0.1/README.md'), 'C39 altered source archive bytes');
-  execFileSync('tar', ['-czf', archive, '-C', temporary, 'miragemesh-0.0.1']);
+  await writeFile(join(temporary, 'miragemesh-1.0.0/README.md'), 'C39 altered source archive bytes');
+  execFileSync('tar', ['-czf', archive, '-C', temporary, 'miragemesh-1.0.0']);
   await assert.rejects(verifySourceArchive(repository, changed), { code: 'wrong_source' });
 });
 
@@ -155,7 +155,7 @@ test('packaged runtime starts in isolation and exposes only supported local surf
     assert.equal(engineHealth.status, 'ok');
     assert.equal(engineHealth.scope, 'engine-runtime');
     assert.equal(engineHealth.coreReady, false);
-    assert.equal(engineHealth.version, '0.0.1');
+    assert.equal(engineHealth.version, '1.0.0');
     const certificates = await fetch(`${base}/api/v1/certificates`);
     assert.equal(certificates.status, 503);
     assert.deepEqual(await certificates.json(), { error: 'certificate_status_unavailable' });
@@ -184,7 +184,7 @@ test('negative artifact mutations fail with the recorded error semantics', async
   const mutations = {
     'missing-engine': async root => { await rm(join(root, 'dist/engine/miragemesh')); },
     'missing-sbom': async root => { await rm(join(root, 'sbom.cdx.json')); },
-    'missing-source-archive': async root => { await rm(join(root, 'source/miragemesh-0.0.1-source.tar.gz')); },
+    'missing-source-archive': async root => { await rm(join(root, 'source/miragemesh-1.0.0-source.tar.gz')); },
     'missing-notice': async root => { await rm(join(root, 'NOTICE')); },
     'checksum-mismatch': async root => { await writeFile(join(root, 'README.md'), 'modified\n', { flag: 'a' }); },
     'web-only-artifact': async root => {
@@ -204,7 +204,7 @@ test('negative artifact mutations fail with the recorded error semantics', async
   };
   assert.deepEqual(Object.keys(mutations).sort(), cases.map(item => item.name).sort());
   for (const item of cases) {
-    const root = join(work, 'negative', item.name, 'miragemesh-0.0.1-linux-amd64');
+    const root = join(work, 'negative', item.name, 'miragemesh-1.0.0-linux-amd64');
     await cp(first, root, { recursive: true });
     await mutations[item.name](root);
     const result = await verifyArtifact(root);

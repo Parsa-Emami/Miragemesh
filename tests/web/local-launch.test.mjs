@@ -28,7 +28,7 @@ test('real launcher serves engine health, preserves disabled admission, stops an
     t.after(() => running.close());
     const base = `http://127.0.0.1:${running.server.address().port}`;
     const health = await (await fetch(base + '/api/engine/health')).json();
-    assert.deepEqual(health, { status: 'ok', scope: 'engine-runtime', version: '0.0.1', toolchain: 'go1.27.2', coreReady: false });
+    assert.deepEqual(health, { status: 'ok', scope: 'engine-runtime', version: '1.0.0', toolchain: 'go1.27.2', coreReady: false });
     assert.equal((await fetch(base + '/api/v1/unimplemented')).status, 503);
     const sensors = await fetch(base + '/api/v1/sensors');
     assert.equal(sensors.status, 503);

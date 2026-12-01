@@ -9,7 +9,7 @@ import { packageWeb } from '../../scripts/package-web.mjs';
 test('C40 complete package runs the reference workflow and real installed engine without a compiler', { timeout: 180000 }, async t => {
   const work = await mkdtemp(join(tmpdir(), 'c40-installed-'));
   t.after(() => rm(work, { recursive: true, force: true }));
-  const artifact = join(work, 'miragemesh-0.0.1-linux-amd64');
+  const artifact = join(work, 'miragemesh-1.0.0-linux-amd64');
   await packageWeb({ output: artifact, build: false });
   const report = join(work, 'proof.json');
   const result = spawnSync(process.execPath, [join(artifact, 'scripts/verify-installed-release.mjs'), report], { cwd: work, encoding: 'utf8', timeout: 120000, env: { ...process.env, GOTOOLCHAIN: 'local', MIRAGEMESH_C30_FIXTURES: '' } });

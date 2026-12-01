@@ -117,7 +117,7 @@ async function reversion(source, destination, version) {
   provenance.source.archive.path = newArchive;
   provenance.source.archive.prefix = provenance.source.archive.prefix.split(oldVersion).join(version);
   provenance.sbom.sha256 = await sha256File(sbomPath);
-  // The engine version is a constant in the reviewed source (0.0.1), so a
+  // The engine version is a constant in the reviewed source (1.0.0), so a
   // synthetic newer release cannot contain a real engine reporting the signed
   // version. The upgrade fixture therefore carries a fixture engine that
   // answers --version with exactly the signed release version, keeping the
