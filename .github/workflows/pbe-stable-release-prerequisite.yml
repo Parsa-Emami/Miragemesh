@@ -1,0 +1,62 @@
+name: PBE stable release prerequisite
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pbe-stable-release-prerequisite.yml
+      - docs/release/PBE-F01.1_STABLE_V1.md
+  workflow_dispatch:
+permissions:
+  contents: read
+  attestations: read
+jobs:
+  verify-published-baseline:
+    if: github.repository == 'Parsa-Emami/Miragemesh' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.19.0
+      - name: Authenticate immutable published baseline
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/published" "$RUNNER_TEMP/pbe-stable"
+          gh release view v0.0.1 --repo "$GITHUB_REPOSITORY" --json tagName,isDraft,isPrerelease > "$RUNNER_TEMP/pbe-stable/published-release.json"
+          jq -e '.tagName == "v0.0.1" and .isDraft == false and .isPrerelease == false' "$RUNNER_TEMP/pbe-stable/published-release.json"
+          gh release download v0.0.1 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/published"
+          cd "$RUNNER_TEMP/published"
+          sha256sum -c SHA256SUMS.txt
+          printf '%s  %s\n' a416d73d55702142c64d7cea1f1be7eb9245444667048f9d67896c03bd8c2a74 miragemesh-0.0.1-linux-amd64.tar.gz | sha256sum -c -
+          printf '%s  %s\n' d48f7eae902101a18884af65ee9f0df959e9b9ac4bf13d5ababd3dc6e925fde7 release-ed25519.pub | sha256sum -c -
+          gh attestation verify miragemesh-0.0.1-linux-amd64.tar.gz --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml"
+          gh attestation verify release-ed25519.pub --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml"
+          tar -xzf miragemesh-0.0.1-linux-amd64.tar.gz
+      - name: Reinstall actual published bytes and verify reference workload
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/published"
+          ARTIFACT="$PWD/miragemesh-0.0.1-linux-amd64"
+          node "$ARTIFACT/scripts/install-release.mjs" install --artifact "$ARTIFACT" --manifest "$ARTIFACT.release.json" --signature "$ARTIFACT.release.sig.json" --trusted-key "$PWD/release-ed25519.pub" --prefix "$RUNNER_TEMP/installed" --data-dir "$RUNNER_TEMP/operator-data"
+          INSTALLED="$RUNNER_TEMP/installed/releases/miragemesh-0.0.1-linux-amd64"
+          node "$INSTALLED/scripts/verify-installed-release.mjs" "$RUNNER_TEMP/pbe-stable/installed-baseline.json"
+          jq -e '.passed and .restart and .restore_equivalent and .accepted_state_unchanged' "$RUNNER_TEMP/pbe-stable/installed-baseline.json"
+      - name: Inventory source version references for stable migration
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/pbe-stable"
+          git rev-parse HEAD > "$RUNNER_TEMP/pbe-stable/checked-source.txt"
+          git grep -l -F '0.0.1' -- ':!docs/evidence/**' ':!package-lock.json' > "$RUNNER_TEMP/pbe-stable/version-reference-files.txt" || test "$?" = 1
+          node -e 'const p=require("./package.json"),m=require("./docs/release/RELEASE_MANIFEST.json"); console.log(JSON.stringify({source_version:p.version,publication_tag:m.tag,stable_v1_published:false,upgrade_rehearsal:"not_run"},null,2))' > "$RUNNER_TEMP/pbe-stable/stable-target-status.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: miragemesh-stable-prerequisite
+          path: ${{ runner.temp }}/pbe-stable/
+          if-no-files-found: error
+          retention-days: 14
