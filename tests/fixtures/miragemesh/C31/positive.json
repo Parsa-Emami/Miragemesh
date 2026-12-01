@@ -2,11 +2,11 @@
   "fixture_version": 1,
   "license": "Apache-2.0",
   "provenance": "Repository-authored synthetic C31 packaging contract. It contains no real customer data, credentials or private key material.",
-  "artifact_prefix": "miragemesh-0.0.1-linux-amd64",
-  "version": "0.0.1",
+  "artifact_prefix": "miragemesh-1.0.0-linux-amd64",
+  "version": "1.0.0",
   "checksum_algorithm": "sha256",
   "sbom_spec_version": "1.5",
-  "source_archive_prefix": "miragemesh-0.0.1/",
+  "source_archive_prefix": "miragemesh-1.0.0/",
   "required_paths": [
     "offline/README.md",
     "offline/resources.json",
@@ -46,7 +46,7 @@
     "licenses/react-dom-MIT.txt",
     "licenses/scheduler-MIT.txt",
     "licenses/go-BSD-3-Clause.txt",
-    "source/miragemesh-0.0.1-source.tar.gz",
+    "source/miragemesh-1.0.0-source.tar.gz",
     "source/provenance.json",
     "docs/release/SERVICE_POLICY.md",
     "docs/release/MAINTENANCE.md",
@@ -89,7 +89,7 @@
   },
   "engine_version": {
     "status": "ok",
-    "version": "0.0.1",
+    "version": "1.0.0",
     "coreReady": false
   }
 }

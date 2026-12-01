@@ -97,7 +97,7 @@
     "source": "apps/web/src/main.tsx",
     "existing_backend": null
   },
-  "web_version": "0.0.1",
+  "web_version": "1.0.0",
   "open_source": {
     "license": "Apache-2.0",
     "core_paid_account_required": false,

@@ -27,7 +27,7 @@ import (
 	"github.com/Parsa-Emami/Miragemesh/internal/storage"
 )
 
-const version = "0.0.1"
+const version = "1.0.0"
 
 func health() map[string]any {
 	return map[string]any{"status": "ok", "scope": "engine-runtime", "version": version, "toolchain": runtime.Version(), "coreReady": false}

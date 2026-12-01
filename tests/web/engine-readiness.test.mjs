@@ -50,7 +50,7 @@ async function webServer(t, options) {
   return { server, root: space.root, base: `http://127.0.0.1:${server.address().port}` };
 }
 
-const healthy = () => ({ statusCode: 200, body: JSON.stringify({ status: 'ok', scope: 'engine-runtime', version: '0.0.1', toolchain: 'go1.27.2', coreReady: false }) });
+const healthy = () => ({ statusCode: 200, body: JSON.stringify({ status: 'ok', scope: 'engine-runtime', version: '1.0.0', toolchain: 'go1.27.2', coreReady: false }) });
 const emptySensors = () => ({ statusCode: 200, body: JSON.stringify({ schema_version: '1', offline_after_seconds: 300, sensors: [] }) });
 
 test('C29 fixtures describe the readiness, redaction and bound contract', async () => {

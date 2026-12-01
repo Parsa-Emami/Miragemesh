@@ -18,7 +18,7 @@
   },
   "install": {
     "status": "installed",
-    "current_version": "0.0.1",
+    "current_version": "1.0.0",
     "previous": null,
     "data_unchanged": true,
     "engine_check": [
@@ -28,16 +28,16 @@
   },
   "upgrade": {
     "status": "upgraded",
-    "from_version": "0.0.1",
-    "current_version": "0.0.2",
-    "previous_version": "0.0.1",
+    "from_version": "1.0.0",
+    "current_version": "1.0.1",
+    "previous_version": "1.0.0",
     "data_unchanged": true,
     "highest_revision": 2
   },
   "rollback": {
     "status": "rolled-back",
-    "from_version": "0.0.2",
-    "current_version": "0.0.1",
+    "from_version": "1.0.1",
+    "current_version": "1.0.0",
     "previous": null,
     "data_unchanged": true
   },

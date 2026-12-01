@@ -9,7 +9,7 @@
   },
   "web_lockfile": {
     "path": "package-lock.json",
-    "sha256": "abf2963fcc0fca8cd1f0939640c834196feb44a0bc3f29894b9f101f8ec70772",
+    "sha256": "e7fce3daf518bc5006f05fece722358273e33ccc7b51e613c46ef91a838009a6",
     "dependencies": {
       "react": "19.3.1",
       "react-dom": "19.3.1",
@@ -220,7 +220,7 @@
     },
     {
       "path": "tests/fixtures/miragemesh/C04/expected-output.json",
-      "sha256": "1217f19c5f1fcaa1836af2965113825bb90ef05f806f5e824be2adb718daeb21"
+      "sha256": "bdf0b98195109e9299d2a5402d87681519296dc13e2057fc901b47788aa704c5"
     },
     {
       "path": "tests/fixtures/miragemesh/C04/invalid.json",

@@ -116,6 +116,10 @@ jobs:
       RELEASE_TAG: ${{ needs.build.outputs.tag }}
       RELEASE_SOURCE_SHA: ${{ needs.build.outputs.source }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.build.outputs.source }}
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: 24.19.0
@@ -152,6 +156,22 @@ jobs:
           proof.rollback = { observed: 'no_previous_release', install_state_unchanged: true, scope: 'First published release has no previous published version; signed upgrade/rollback regressions are retained in the fresh readiness capsule.' };
           await writeFile(path, JSON.stringify(proof, null, 2) + '\n');
           JS
+      - name: Require real published v1 upgrade and rollback before promotion
+        if: env.RELEASE_TAG == 'v1.0.0'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/old-release"
+          gh release download v0.0.1 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/old-release"
+          cd "$RUNNER_TEMP/old-release"
+          sha256sum -c SHA256SUMS.txt
+          printf '%s  %s\n' a416d73d55702142c64d7cea1f1be7eb9245444667048f9d67896c03bd8c2a74 miragemesh-0.0.1-linux-amd64.tar.gz | sha256sum -c -
+          printf '%s  %s\n' d48f7eae902101a18884af65ee9f0df959e9b9ac4bf13d5ababd3dc6e925fde7 release-ed25519.pub | sha256sum -c -
+          gh attestation verify miragemesh-0.0.1-linux-amd64.tar.gz --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml"
+          gh attestation verify release-ed25519.pub --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml"
+          tar -xzf miragemesh-0.0.1-linux-amd64.tar.gz
+          cd "$GITHUB_WORKSPACE"
+          node scripts/real-v1-upgrade.mjs "$RUNNER_TEMP/old-release/miragemesh-0.0.1-linux-amd64" "$RUNNER_TEMP/published/miragemesh-1.0.0-linux-amd64" "$RUNNER_TEMP/old-release" "$RUNNER_TEMP/published" "$RUNNER_TEMP/upgrade-proof.json"
+          gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/upgrade-proof.json" --repo "$GITHUB_REPOSITORY"
       - name: Retain actual publication proof and promote verified release
         run: |
           node --input-type=module <<'JS'

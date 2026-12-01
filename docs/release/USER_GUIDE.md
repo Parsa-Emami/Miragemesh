@@ -249,8 +249,8 @@ is installed:
 
 ```sh
 node scripts/verify-release.mjs dist/release \
-  --manifest miragemesh-0.0.1-linux-amd64.release.json \
-  --signature miragemesh-0.0.1-linux-amd64.release.sig.json \
+  --manifest miragemesh-1.0.0-linux-amd64.release.json \
+  --signature miragemesh-1.0.0-linux-amd64.release.sig.json \
   --trusted-key release-key.pub
 ```
 
@@ -265,8 +265,8 @@ active one in a private install state:
 node scripts/install-release.mjs install \
   --prefix ~/.local/lib/miragemesh \
   --artifact dist/release \
-  --manifest miragemesh-0.0.1-linux-amd64.release.json \
-  --signature miragemesh-0.0.1-linux-amd64.release.sig.json \
+  --manifest miragemesh-1.0.0-linux-amd64.release.json \
+  --signature miragemesh-1.0.0-linux-amd64.release.sig.json \
   --trusted-key release-key.pub \
   --data-dir ~/.local/state/miragemesh
 
