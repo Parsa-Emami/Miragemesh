@@ -7,13 +7,13 @@
   "signature_schema_version": 1,
   "signature_algorithm": "ed25519",
   "artifact": {
-    "name": "miragemesh-0.0.1-linux-amd64",
+    "name": "miragemesh-1.0.0-linux-amd64",
     "platform": "linux-amd64",
-    "version": "0.0.1",
-    "upgrade_name": "miragemesh-0.0.2-linux-amd64",
-    "upgrade_version": "0.0.2",
+    "version": "1.0.0",
+    "upgrade_name": "miragemesh-1.0.1-linux-amd64",
+    "upgrade_version": "1.0.1",
     "upgrade_engine": "fixture",
-    "upgrade_engine_note": "The engine version is a constant in the reviewed source, so the synthetic 0.0.2 release carries a declared fixture engine that answers --version with the signed 0.0.2 value. The real engine binary stays bound to the 0.0.1 artifact and every install/rollback of it."
+    "upgrade_engine_note": "The engine version is a constant in the reviewed source, so the synthetic 1.0.1 release carries a declared fixture engine that answers --version with the signed 1.0.1 value. The real engine binary stays bound to the 1.0.0 artifact and every install/rollback of it."
   },
   "revisions": {
     "initial": 1,
@@ -43,6 +43,6 @@
   "source_build": {
     "commands": ["npm run setup", "npm run package"],
     "documents": ["docs/release/ARTIFACTS.md", "docs/release/USER_GUIDE.md"],
-    "source_archive": "source/miragemesh-0.0.1-source.tar.gz"
+    "source_archive": "source/miragemesh-1.0.0-source.tar.gz"
   }
 }

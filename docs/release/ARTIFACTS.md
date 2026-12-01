@@ -17,7 +17,7 @@ npx --yes --package=npm@11.9.0 --call 'npm run package'
 engine before assembling `dist/release`. For repeat packaging against an existing build:
 
 ```sh
-node scripts/package-web.mjs --no-build --output /tmp/miragemesh-0.0.1-linux-amd64
+node scripts/package-web.mjs --no-build --output /tmp/miragemesh-1.0.0-linux-amd64
 ```
 
 The packager refuses arbitrary replacement paths. Use `dist/release`, a temporary path
@@ -93,8 +93,8 @@ from inside the artifact:
 
 ```sh
 node scripts/verify-release.mjs dist/release \
-  --manifest dist/attestations/miragemesh-0.0.1-linux-amd64.release.json \
-  --signature dist/attestations/miragemesh-0.0.1-linux-amd64.release.sig.json \
+  --manifest dist/attestations/miragemesh-1.0.0-linux-amd64.release.json \
+  --signature dist/attestations/miragemesh-1.0.0-linux-amd64.release.sig.json \
   --trusted-key ~/.config/miragemesh/release-key.pub
 ```
 
@@ -119,8 +119,8 @@ prefix. Releases live side by side and are activated through a private
 node scripts/install-release.mjs install \
   --prefix ~/.local/lib/miragemesh \
   --artifact dist/release \
-  --manifest dist/attestations/miragemesh-0.0.1-linux-amd64.release.json \
-  --signature dist/attestations/miragemesh-0.0.1-linux-amd64.release.sig.json \
+  --manifest dist/attestations/miragemesh-1.0.0-linux-amd64.release.json \
+  --signature dist/attestations/miragemesh-1.0.0-linux-amd64.release.sig.json \
   --trusted-key ~/.config/miragemesh/release-key.pub \
   --data-dir ~/.local/state/miragemesh
 
