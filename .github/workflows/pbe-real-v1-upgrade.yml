@@ -1,0 +1,66 @@
+name: Real v1 upgrade rehearsal
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  attestations: read
+jobs:
+  verify:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GOTOOLCHAIN: go1.27.2
+      GOSUMDB: sum.golang.org
+      GOPROXY: https://proxy.golang.org|direct
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+      - name: Build the exact real 1.0.0 candidate
+        run: |
+          set -euo pipefail
+          test "$(node -p 'require("./package.json").version')" = 1.0.0
+          npx --yes --package=npm@11.9.0 --call 'npm ci --ignore-scripts'
+          npx --yes --package=npm@11.9.0 --call 'npm run build'
+          node scripts/package-web.mjs --no-build --output "$RUNNER_TEMP/miragemesh-1.0.0-linux-amd64"
+      - name: Authenticate old published bytes
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/old-release"
+          gh release download v0.0.1 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/old-release"
+          cd "$RUNNER_TEMP/old-release"
+          sha256sum -c SHA256SUMS.txt
+          printf '%s  %s\n' a416d73d55702142c64d7cea1f1be7eb9245444667048f9d67896c03bd8c2a74 miragemesh-0.0.1-linux-amd64.tar.gz | sha256sum -c -
+          printf '%s  %s\n' d48f7eae902101a18884af65ee9f0df959e9b9ac4bf13d5ababd3dc6e925fde7 release-ed25519.pub | sha256sum -c -
+          gh attestation verify miragemesh-0.0.1-linux-amd64.tar.gz --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml"
+          gh attestation verify release-ed25519.pub --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml"
+          tar -xzf miragemesh-0.0.1-linux-amd64.tar.gz
+      - name: Sign candidate with ephemeral rehearsal-only key
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/new-attestation"
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          node --input-type=module - "$key" <<'NODE'
+          import { generateKeyPairSync } from 'node:crypto';
+          import { writeFileSync } from 'node:fs';
+          writeFileSync(process.argv[2], generateKeyPairSync('ed25519').privateKey.export({type:'pkcs8',format:'pem'}),{mode:0o600});
+          NODE
+          node scripts/sign-release.mjs --artifact "$RUNNER_TEMP/miragemesh-1.0.0-linux-amd64" --key "$key" --revision 2 --expires-at "$(date -u -d '+1 day' +%FT%TZ)" --output "$RUNNER_TEMP/new-attestation" --public-key-out "$RUNNER_TEMP/new-attestation/release-ed25519.pub"
+      - name: Prove upgrade rollback reupgrade against actual old data
+        run: node scripts/real-v1-upgrade.mjs "$RUNNER_TEMP/old-release/miragemesh-0.0.1-linux-amd64" "$RUNNER_TEMP/miragemesh-1.0.0-linux-amd64" "$RUNNER_TEMP/old-release" "$RUNNER_TEMP/new-attestation" "$RUNNER_TEMP/upgrade-proof.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: real-v1-upgrade-proof
+          path: ${{ runner.temp }}/upgrade-proof.json
+          if-no-files-found: error
+          retention-days: 14
