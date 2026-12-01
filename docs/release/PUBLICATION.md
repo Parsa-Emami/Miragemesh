@@ -10,11 +10,11 @@ on the operator's host; they are not included in the Pages bundle.
 
 ## Publication contract
 
-The owner authorized publication on 2026-11-04. RELEASE_MANIFEST.json records that
-scope and the selected 0.0.1 version. C40 remains in progress until an actual release
-has been downloaded and installed on another clean supported runner and the complete
-reference task passes there. Publication does not certify additional operating
-systems, a hosted service, multi-user authorization or a higher workload capacity.
+The first release v0.0.1 was authorized on 2026-11-04. The stable v1.0.0 release
+was authorized and published on 2026-12-01 after exact-source and installed-artifact
+verification. RELEASE_MANIFEST.json records version 1.0.0 and revision 2.
+The published tag remains immutable. Publication does not certify additional
+operating systems, a hosted service, multi-user authorization or a higher workload capacity.
 
 The read-only release-gate workflow first checks the complete exact source. A
 separate release build repeats that proof and packages the result. Only the publish
@@ -43,12 +43,12 @@ trusting the key. Check the exact source commit and source tree in candidate.jso
 provenance.json and the release attestation against the published tag.
 
 ```sh
-gh release download v0.0.1 --repo Parsa-Emami/Miragemesh --dir miragemesh-download
+gh release download v1.0.0 --repo Parsa-Emami/Miragemesh --dir miragemesh-download
 cd miragemesh-download
 sha256sum -c SHA256SUMS.txt
-gh attestation verify miragemesh-0.0.1-linux-amd64.tar.gz --repo Parsa-Emami/Miragemesh --signer-workflow Parsa-Emami/Miragemesh/.github/workflows/release.yml
+gh attestation verify miragemesh-1.0.0-linux-amd64.tar.gz --repo Parsa-Emami/Miragemesh --signer-workflow Parsa-Emami/Miragemesh/.github/workflows/release.yml
 gh attestation verify release-ed25519.pub --repo Parsa-Emami/Miragemesh --signer-workflow Parsa-Emami/Miragemesh/.github/workflows/release.yml
-tar -xzf miragemesh-0.0.1-linux-amd64.tar.gz
+tar -xzf miragemesh-1.0.0-linux-amd64.tar.gz
 ```
 
 Publication authentication requires Internet access to GitHub's attestation service.
@@ -63,15 +63,15 @@ version and locked decoy image remain prerequisites for isolation scenarios; the
 are not silently installed by the artifact. Read CLONE_TO_RUN.md for provider setup.
 
 ```sh
-ARTIFACT="$PWD/miragemesh-0.0.1-linux-amd64"
+ARTIFACT="$PWD/miragemesh-1.0.0-linux-amd64"
 node "$ARTIFACT/scripts/install-release.mjs" install \
   --artifact "$ARTIFACT" \
-  --manifest "$PWD/miragemesh-0.0.1-linux-amd64.release.json" \
-  --signature "$PWD/miragemesh-0.0.1-linux-amd64.release.sig.json" \
+  --manifest "$PWD/miragemesh-1.0.0-linux-amd64.release.json" \
+  --signature "$PWD/miragemesh-1.0.0-linux-amd64.release.sig.json" \
   --trusted-key "$PWD/release-ed25519.pub" \
   --prefix "$PWD/installed" \
   --data-dir "$PWD/operator-data"
-node installed/releases/miragemesh-0.0.1-linux-amd64/scripts/start-local.mjs
+node installed/releases/miragemesh-1.0.0-linux-amd64/scripts/start-local.mjs
 ```
 
 ## Repeat the installed verification
@@ -87,16 +87,16 @@ and certificate surfaces twice. Neither a Go compiler nor a source checkout is
 used by this installation probe.
 
 ```sh
-node installed/releases/miragemesh-0.0.1-linux-amd64/scripts/verify-installed-release.mjs "$PWD/installed-proof.json"
+node installed/releases/miragemesh-1.0.0-linux-amd64/scripts/verify-installed-release.mjs "$PWD/installed-proof.json"
 ```
 
 The proof binds both binary hashes and verifies that restart leaves accepted manifest
 and segment bytes unchanged. The fresh release gate also retains actual crash,
-lost-ACK, quota, egress and signed installation/upgrade/rollback regressions. The
-first public release has no earlier published version to roll back to; the existing
-installer must refuse an absent or incompatible previous release without replacing
-newer accepted data. No claim of a tested upgrade from an invented public version
-is made. Physical power failure and multi-day capacity are separate unmeasured cases.
+lost-ACK, quota, egress and signed installation/upgrade/rollback regressions. The first-release refusal remains a historical and fresh-install test.
+The actual v1.0.0 publication run also authenticated the old published v0.0.1 and
+the new published bytes, executed upgrade, rollback and re-upgrade with accepted
+data preserved, and retained upgrade-proof.json before promoting the stable release.
+Physical power failure and multi-day capacity are separate unmeasured cases.
 
 The verification-capsule.tar.gz asset retains the full fresh readiness report and
 all hashed command logs beyond the temporary Actions artifact retention period.
