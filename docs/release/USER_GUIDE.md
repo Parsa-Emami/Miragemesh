@@ -118,7 +118,9 @@ Upon reconnecting, queued events are delivered. The engine's idempotency check d
 
 ### Step 5: Incident Triage & Retention Preview
 Open the web workspace (`http://127.0.0.1:4173/#incidents`):
-- Filter and replay incidents across immutable segment projections.
+- In the local source build, search the loaded incidents by request path, sensor ID, event ID or incident ID. Search ignores case and stays in the current tab.
+- Combine **Finding type** and **Review status** to narrow the list. **Unreviewed** means the incident has no triage history. Otherwise the most recent decision determines its status.
+- Choose **Open replay** to start at the first matching event. The full event sequence and coverage report remain available. Changing filters keeps the current replay open. **Clear filters** restores the full list.
 - Inspect sensor health (`#sensors`) and cryptographic credentials (`#certificates`).
 - Preview retention cutoffs before applying any segment expirations.
 
