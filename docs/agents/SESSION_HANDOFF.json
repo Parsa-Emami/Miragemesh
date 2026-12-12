@@ -1,5 +1,43 @@
 {
   "project": "MirageMesh",
+  "incident_review_queue": {
+    "date": "2026-12-12",
+    "base_commit": "3a49a2faec068a88496a496df46e7aa705eae082",
+    "scope": "User-requested local Incidents enhancement after C40. No roadmap card reopened, commit or publication.",
+    "tested_source": "Base plus the files below copied byte-for-byte into a local WSL2 clone. Progress and handoff metadata recorded separately.",
+    "changed_sha256": {
+      "apps/web/src/pages/Incidents.tsx": "04d9395af9c8d3c1e09686bc3888ef7f25813caf6464d2c7219ee019cec6d4ad",
+      "apps/web/src/styles.css": "51b4459411a7ce7249590ef7a11ffe87b2dce7f9eb4866c802ebd33934c27b38",
+      "apps/web/tests/incidents.spec.ts": "385066fc53747c6ff453ed5165f4ac806c1be7cc0638774e7e0f84f86354a9d3",
+      "docs/release/USER_GUIDE.md": "9bbd6ebb18ec68bcdb1c90fd70bfc13b6e61762e8f227fb5fc91f2be769facf4"
+    },
+    "metadata": ["plans/progress.json", "docs/agents/SESSION_HANDOFF.json"],
+    "environment": "Ubuntu 24.04.4 LTS on WSL2 x86_64, Node 24.19.0, npm 11.9.0, Go 1.27.2, Vite 8.3.5, Playwright 1.64.1, Chromium headless shell 156.0.8078.4 revision 1248. Local Go engine with file storage and event segments.",
+    "fixtures": {
+      "license": "Apache-2.0",
+      "origin": "Repository-authored synthetic C22 replay, with one intercepted read to simulate an incident dropping out of a refresh.",
+      "sha256": {
+        "tests/fixtures/miragemesh/C22/positive.json": "a7e857e338f35093767921729ae32ff7c7929302001625b8361957f369fcf1e1",
+        "tests/fixtures/miragemesh/C22/seed.go": "5016acb95ded09d5d7ef1333c4bbe63cccf50ad8ff55c33cd3a48bed37bf0b3a"
+      }
+    },
+    "commands": [
+      {"command": "npm run validate:plan", "exit_code": 0, "output": "Validated 40 detailed tasks, resources, references and progress; no runtime capability inferred."},
+      {"command": "npm run plan -- next", "exit_code": 1, "output": "No matching/dependency-ready task; inspect blockers."},
+      {"command": "npm run plan -- status", "exit_code": 0, "output": "40 of 40 verified"},
+      {"command": "npm run test:browser -- apps/web/tests/incidents.spec.ts -g 'incident search|review queue'", "exit_code": 1, "output": "Before implementation, 2 failed on missing Search incidents and Review status controls."},
+      {"command": "npm run test:browser -- apps/web/tests/incidents.spec.ts -g 'refresh cannot'", "exit_code": 1, "output": "Before the refresh fix, Selected incident count was 1 after the original incident disappeared."},
+      {"command": "go test -count=1 ./internal/incidentview ./internal/incidents", "exit_code": 0, "output": "incidentview passed. incidents has no package-local tests."},
+      {"command": "go test -count=1 -run 'Test(Incident|Triage)' -v ./cmd/miragemesh ./tests", "exit_code": 0, "output": "2 HTTP and 8 triage tests passed."},
+      {"command": "npm run check", "exit_code": 0, "output": "Plan validated, web typecheck, web and engine builds passed. 170 Node tests, 168 passed, 0 failed, 2 skipped (matching platform and missing /usr/bin/strace)."},
+      {"command": "npm run test:browser", "exit_code": 0, "output": "28 passed (4.4s)"},
+      {"command": "npm run build:pages", "exit_code": 0, "output": "Built public static workspace at /Miragemesh/; engine integration remains disabled."},
+      {"command": "npm run test:pages", "exit_code": 0, "output": "2 passed (944ms)"},
+      {"command": "git diff --check", "exit_code": 0, "output": ""}
+    ],
+    "next_task": null,
+    "limits": "Search is in memory over the loaded local snapshot. No team timeline, Pages behavior or release changes. No hosted CI, full provider or release gate run."
+  },
   "task": "C40",
   "date": "2026-11-04",
   "base_commit": "053f2c57d6e9b0141aa0c2ab166b3eff7b404df1",

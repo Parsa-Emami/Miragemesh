@@ -367,6 +367,12 @@
     }
   ],
   "web_progress": "plans/web-roadmap.json",
+  "post_roadmap": {
+    "incident_review_queue": {
+      "scope": "Local source build. Search incidents, filter by finding and current status, open the matching event and preserve the draft's incident identity on refresh.",
+      "verification": "Local browser and engine checks recorded in docs/agents/SESSION_HANDOFF.json under incident_review_queue. No release certification."
+    }
+  },
   "existing_source_review": {
     "base_commit": "021556a23a2d091f613167215636a50971ce302e",
     "backend": null,
