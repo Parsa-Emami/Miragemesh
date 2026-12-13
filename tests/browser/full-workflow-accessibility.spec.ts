@@ -146,4 +146,36 @@ test.describe('C33: Full Workflow Accessibility and Responsive Ergonomics', () =
     // Responsive check under error state at 360px
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
+
+  // Issue 27 keyboard audit: at 360px the incident table is reached by Tab alone,
+  // Enter moves focus to the evidence detail, and one more Tab reaches a control
+  // that returns focus to the originating Open replay button in the table.
+  test('keyboard-only path from incident table to evidence and back to the originating row', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.route('**/api/v1/incidents', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(positiveFixture.n_minus_1_compatibility.incident_snapshot_v0) }));
+    await page.goto('/#incidents');
+    await expect(page.getByRole('heading', { name: 'Incident replay and triage.' })).toBeVisible();
+
+    const openButton = page.getByRole('button', { name: 'Open incident 1', exact: true });
+    await expect(openButton).toBeVisible();
+    let reached = false;
+    for (let press = 0; press < 30 && !reached; press++) {
+      await page.keyboard.press('Tab');
+      reached = await openButton.evaluate(element => document.activeElement === element);
+    }
+    expect(reached, 'Open incident 1 must be reachable by Tab alone').toBe(true);
+
+    await page.keyboard.press('Enter');
+    const detail = page.getByRole('region', { name: 'Selected incident' });
+    await expect(detail).toBeVisible();
+    await expect(detail).toBeFocused();
+    await expect(detail.locator('.source-trace')).toContainText('segment-00000000000000000001');
+
+    await page.keyboard.press('Tab');
+    const backButton = page.getByRole('button', { name: 'Back to incident table', exact: true });
+    await expect(backButton).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(openButton).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow at 360px').toBe(true);
+  });
 });
