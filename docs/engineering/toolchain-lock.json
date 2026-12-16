@@ -9,7 +9,7 @@
   },
   "web_lockfile": {
     "path": "package-lock.json",
-    "sha256": "e7fce3daf518bc5006f05fece722358273e33ccc7b51e613c46ef91a838009a6",
+    "sha256": "867854788d4952f99a42cf88844586478335df8afdde0e84d8d009b2c440cb19",
     "dependencies": {
       "react": "19.3.1",
       "react-dom": "19.3.1",
@@ -17,7 +17,7 @@
       "typescript": "7.0.2",
       "@types/react": "19.3.0",
       "@types/react-dom": "19.3.0",
-      "@playwright/test": "1.64.1",
+      "@playwright/test": "1.66.0",
       "ajv": "8.20.0",
       "ajv-formats": "3.0.1"
     },
