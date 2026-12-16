@@ -9,11 +9,11 @@
   },
   "web_lockfile": {
     "path": "package-lock.json",
-    "sha256": "e7fce3daf518bc5006f05fece722358273e33ccc7b51e613c46ef91a838009a6",
+    "sha256": "854ac98d9eb88f2e7d014431c6f6e32fd243c6c66fb26acafe67a15c40289512",
     "dependencies": {
       "react": "19.3.1",
       "react-dom": "19.3.1",
-      "vite": "8.3.5",
+      "vite": "8.4.2",
       "typescript": "7.0.2",
       "@types/react": "19.3.0",
       "@types/react-dom": "19.3.0",
