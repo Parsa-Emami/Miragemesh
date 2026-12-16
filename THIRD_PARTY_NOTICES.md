@@ -33,7 +33,7 @@ The following declared versions come from the committed npm lockfile and are use
 | Resource | Version | Declared license |
 |---|---|---|
 | `@oxc-project/types` | 0.154.0 | MIT |
-| `@playwright/test` | 1.64.1 | Apache-2.0 |
+| `@playwright/test` | 1.66.0 | Apache-2.0 |
 | `@rolldown/binding-android-arm-eabi` | 1.2.14 | MIT |
 | `@rolldown/binding-android-arm64` | 1.2.14 | MIT |
 | `@rolldown/binding-darwin-arm64` | 1.2.14 | MIT |
@@ -91,8 +91,8 @@ The following declared versions come from the committed npm lockfile and are use
 | `nanoid` | 3.3.20 | MIT |
 | `picocolors` | 1.1.1 | ISC |
 | `picomatch` | 4.0.7 | MIT |
-| `playwright` | 1.64.1 | Apache-2.0 |
-| `playwright-core` | 1.64.1 | Apache-2.0 |
+| `playwright` | 1.66.0 | Apache-2.0 |
+| `playwright-core` | 1.66.0 | Apache-2.0 |
 | `postcss` | 8.5.30 | MIT |
 | `react` | 19.3.1 | MIT |
 | `react-dom` | 19.3.1 | MIT |
@@ -101,7 +101,7 @@ The following declared versions come from the committed npm lockfile and are use
 | `source-map-js` | 1.2.2 | BSD-3-Clause |
 | `tinyglobby` | 0.2.17 | MIT |
 | `typescript` | 7.0.2 | Apache-2.0 |
-| `vite` | 8.3.4 | MIT |
+| `vite` | 8.3.5 | MIT |
 
 ## C04 contract-test dependencies
 
@@ -112,7 +112,7 @@ These exact development-only versions come from package-lock.json, including the
 | `ajv` | 8.20.0 | MIT |
 | `ajv-formats` | 3.0.1 | MIT |
 | `fast-deep-equal` | 3.1.3 | MIT |
-| `fast-uri` | 3.1.8 | BSD-3-Clause |
+| `fast-uri` | 3.1.9 | BSD-3-Clause |
 | `json-schema-traverse` | 1.0.0 | MIT |
 | `require-from-string` | 2.0.2 | MIT |
 
