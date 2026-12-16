@@ -32,24 +32,25 @@ The following declared versions come from the committed npm lockfile and are use
 
 | Resource | Version | Declared license |
 |---|---|---|
-| `@oxc-project/types` | 0.154.0 | MIT |
+| `@oxc-project/types` | 0.161.0 | MIT |
 | `@playwright/test` | 1.64.1 | Apache-2.0 |
-| `@rolldown/binding-android-arm-eabi` | 1.2.14 | MIT |
-| `@rolldown/binding-android-arm64` | 1.2.14 | MIT |
-| `@rolldown/binding-darwin-arm64` | 1.2.14 | MIT |
-| `@rolldown/binding-darwin-x64` | 1.2.14 | MIT |
-| `@rolldown/binding-freebsd-x64` | 1.2.14 | MIT |
-| `@rolldown/binding-linux-arm-gnueabihf` | 1.2.14 | MIT |
-| `@rolldown/binding-linux-arm64-gnu` | 1.2.14 | MIT |
-| `@rolldown/binding-linux-arm64-musl` | 1.2.14 | MIT |
-| `@rolldown/binding-linux-ppc64-gnu` | 1.2.14 | MIT |
-| `@rolldown/binding-linux-s390x-gnu` | 1.2.14 | MIT |
-| `@rolldown/binding-linux-x64-gnu` | 1.2.14 | MIT |
-| `@rolldown/binding-linux-x64-musl` | 1.2.14 | MIT |
-| `@rolldown/binding-openharmony-arm64` | 1.2.14 | MIT |
-| `@rolldown/binding-win32-arm64-msvc` | 1.2.14 | MIT |
-| `@rolldown/binding-win32-x64-msvc` | 1.2.14 | MIT |
-| `@rolldown/pluginutils` | 1.0.1 | MIT |
+| `@rolldown/binding-android-arm-eabi` | 1.4.0 | MIT |
+| `@rolldown/binding-android-arm64` | 1.4.0 | MIT |
+| `@rolldown/binding-darwin-arm64` | 1.4.0 | MIT |
+| `@rolldown/binding-darwin-x64` | 1.4.0 | MIT |
+| `@rolldown/binding-freebsd-x64` | 1.4.0 | MIT |
+| `@rolldown/binding-linux-arm-gnueabihf` | 1.4.0 | MIT |
+| `@rolldown/binding-linux-arm64-gnu` | 1.4.0 | MIT |
+| `@rolldown/binding-linux-arm64-musl` | 1.4.0 | MIT |
+| `@rolldown/binding-linux-ppc64-gnu` | 1.4.0 | MIT |
+| `@rolldown/binding-linux-s390x-gnu` | 1.4.0 | MIT |
+| `@rolldown/binding-linux-x64-gnu` | 1.4.0 | MIT |
+| `@rolldown/binding-linux-x64-musl` | 1.4.0 | MIT |
+| `@rolldown/binding-openharmony-arm64` | 1.4.0 | MIT |
+| `@rolldown/binding-wasm32-wasi` | 1.4.0 | MIT |
+| `@rolldown/binding-win32-arm64-msvc` | 1.4.0 | MIT |
+| `@rolldown/binding-win32-x64-msvc` | 1.4.0 | MIT |
+| `@rolldown/pluginutils` | 1.1.2 | MIT |
 | `@types/react` | 19.3.0 | MIT |
 | `@types/react-dom` | 19.3.0 | MIT |
 | `@typescript/typescript-aix-ppc64` | 7.0.2 | Apache-2.0 |
@@ -89,19 +90,20 @@ The following declared versions come from the committed npm lockfile and are use
 | `lightningcss-win32-arm64-msvc` | 1.33.0 | MPL-2.0 |
 | `lightningcss-win32-x64-msvc` | 1.33.0 | MPL-2.0 |
 | `nanoid` | 3.3.20 | MIT |
+| `napi-windows-process-start-time` | 0.1.0 | MIT |
 | `picocolors` | 1.1.1 | ISC |
 | `picomatch` | 4.0.7 | MIT |
 | `playwright` | 1.64.1 | Apache-2.0 |
 | `playwright-core` | 1.64.1 | Apache-2.0 |
-| `postcss` | 8.5.30 | MIT |
+| `postcss` | 8.5.35 | MIT |
 | `react` | 19.3.1 | MIT |
 | `react-dom` | 19.3.1 | MIT |
-| `rolldown` | 1.2.14 | MIT |
+| `rolldown` | 1.4.0 | MIT |
 | `scheduler` | 0.28.0 | MIT |
-| `source-map-js` | 1.2.2 | BSD-3-Clause |
+| `source-map-js` | 1.3.0 | BSD-3-Clause |
 | `tinyglobby` | 0.2.17 | MIT |
 | `typescript` | 7.0.2 | Apache-2.0 |
-| `vite` | 8.3.4 | MIT |
+| `vite` | 8.4.2 | MIT |
 
 ## C04 contract-test dependencies
 
@@ -112,7 +114,7 @@ These exact development-only versions come from package-lock.json, including the
 | `ajv` | 8.20.0 | MIT |
 | `ajv-formats` | 3.0.1 | MIT |
 | `fast-deep-equal` | 3.1.3 | MIT |
-| `fast-uri` | 3.1.8 | BSD-3-Clause |
+| `fast-uri` | 3.1.9 | BSD-3-Clause |
 | `json-schema-traverse` | 1.0.0 | MIT |
 | `require-from-string` | 2.0.2 | MIT |
 
