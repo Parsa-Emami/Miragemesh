@@ -146,4 +146,83 @@ test.describe('C33: Full Workflow Accessibility and Responsive Ergonomics', () =
     // Responsive check under error state at 360px
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
+
+  // Issue 27 keyboard audit: at 360px a non-first incident row is reached by Tab
+  // alone, Enter moves focus to that incident's evidence detail, and one more Tab
+  // reaches Back to incident table, which returns focus to the exact second row's
+  // Open replay button rather than the first row.
+  test('keyboard-only path from incident table to evidence and back to the originating row', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    const baseSnapshot = positiveFixture.n_minus_1_compatibility.incident_snapshot_v0;
+    const firstIncident = baseSnapshot.incidents[0];
+    const secondDigest = 'b'.repeat(64);
+    const secondSource = {
+      sensor_id: 'sensor-n1-02',
+      event_id: 'event-n1-02',
+      sequence: 2,
+      segment: 'segment-00000000000000000002',
+      record: 2,
+      digest: secondDigest,
+    };
+    const twoIncidentSnapshot = {
+      ...baseSnapshot,
+      incidents: [
+        firstIncident,
+        {
+          id: `incident-${secondDigest}`,
+          finding: {
+            class: 'interaction',
+            sensor_id: secondSource.sensor_id,
+            explanation: 'Second recorded interaction finding.',
+            sources: [secondSource],
+          },
+          events: [
+            {
+              source: secondSource,
+              event: {
+                schema_version: '1',
+                sensor_id: secondSource.sensor_id,
+                event_id: secondSource.event_id,
+                sequence: secondSource.sequence,
+                observed_at: '2026-10-24T10:01:00Z',
+                kind: 'http.request',
+                metadata: { path: '/decoy/n1-second' },
+              },
+            },
+          ],
+          history: [],
+        },
+      ],
+    };
+
+    await page.route('**/api/v1/incidents', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(twoIncidentSnapshot) }));
+    await page.goto('/#incidents');
+    await expect(page.getByRole('heading', { name: 'Incident replay and triage.' })).toBeVisible();
+
+    const openFirstButton = page.getByRole('button', { name: 'Open incident 1', exact: true });
+    const openSecondButton = page.getByRole('button', { name: 'Open incident 2', exact: true });
+    await expect(openFirstButton).toBeVisible();
+    await expect(openSecondButton).toBeVisible();
+    let reached = false;
+    for (let press = 0; press < 30 && !reached; press++) {
+      await page.keyboard.press('Tab');
+      reached = await openSecondButton.evaluate(element => document.activeElement === element);
+    }
+    expect(reached, 'Open incident 2 must be reachable by Tab alone').toBe(true);
+
+    await page.keyboard.press('Enter');
+    const detail = page.getByRole('region', { name: 'Selected incident' });
+    await expect(detail).toBeVisible();
+    await expect(detail).toBeFocused();
+    await expect(detail.locator('.source-trace')).toContainText('event-n1-02');
+    await expect(detail.locator('.source-trace')).toContainText('segment-00000000000000000002');
+
+    await page.keyboard.press('Tab');
+    const backButton = page.getByRole('button', { name: 'Back to incident table', exact: true });
+    await expect(backButton).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(openSecondButton).toBeFocused();
+    await expect(openFirstButton).not.toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow at 360px').toBe(true);
+  });
 });
